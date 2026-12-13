@@ -1,0 +1,18 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "github-trending",
+  "name": "GitHub 每日趋势榜",
+  "description": "GitHub 官方每日 Trending 开源项目榜单，实时追踪全球爆火 AI 与开源仓库",
+  "author": "handraw",
+  "license": "MIT",
+  "driver": "rss",
+  "mode": "feed",
+  "enabled": true,
+  "cacheMinutes": 30,
+  "config": {
+    "limit": 30,
+    "feeds": [
+      { "name": "GitHub Trending", "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml", "category": "GitHub 趋势", "tags": ["GitHub", "Trending"] }
+    ]
+  }
+}

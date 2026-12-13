@@ -6,8 +6,8 @@
     "en": "Handraw Official Viral Sources"
   },
   "description": {
-    "zh": "全部真实在线、免 Key、带原链接的中文热榜、一手 AI 官博、海外新品与实时话题检索信源",
-    "en": "Live, real, keyless Chinese & global hot lists, official AI RSS feeds, and real-time topic search."
+    "zh": "全部真实在线、免 Key、带原链接的中文热榜、GitHub 官方趋势榜、一手 AI 官博与海外新品榜",
+    "en": "Live, real, keyless Chinese & global hot lists, GitHub Trending, official AI RSS feeds, and topic search."
   },
   "sources": [
     {
@@ -116,6 +116,21 @@
       }
     },
     {
+      "id": "github-trending",
+      "version": "1.0.0",
+      "name": "GitHub 每日趋势榜",
+      "description": "GitHub 官方每日 Trending 开源项目榜单，实时追踪全球爆火 AI 与开源仓库",
+      "author": "handraw",
+      "license": "MIT",
+      "driver": "rss",
+      "mode": "feed",
+      "tags": ["GitHub", "Trending"],
+      "source": {
+        "type": "manifest",
+        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/github-trending/manifest.json"
+      }
+    },
+    {
       "id": "hn-search",
       "version": "1.0.0",
       "name": "Hacker News 话题深挖",
@@ -128,21 +143,6 @@
       "source": {
         "type": "manifest",
         "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/hn-search/manifest.json"
-      }
-    },
-    {
-      "id": "github-search",
-      "version": "1.0.0",
-      "name": "GitHub 热门开源检索",
-      "description": "按关键词与 Star 数实时检索爆款开源项目，快速发掘 AI 工具与技术选题",
-      "author": "handraw",
-      "license": "MIT",
-      "driver": "http-json",
-      "mode": "search",
-      "tags": ["GitHub", "开源", "实时搜索"],
-      "source": {
-        "type": "manifest",
-        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/github-search/manifest.json"
       }
     },
     {
