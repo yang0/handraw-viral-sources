@@ -1,0 +1,35 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "weibo-hot",
+  "name": "微博热搜",
+  "description": "实时拉取微博热搜榜、实时热度与新/热标识，一键直达话题页",
+  "author": "handraw",
+  "license": "MIT",
+  "driver": "http-json",
+  "mode": "feed",
+  "enabled": true,
+  "cacheMinutes": 10,
+  "config": {
+    "url": "https://weibo.com/ajax/side/hotSearch",
+    "method": "GET",
+    "headers": {
+      "Referer": "https://weibo.com/"
+    },
+    "direct": true,
+    "itemsPath": "data.realtime",
+    "defaults": {
+      "platform": "web",
+      "contentType": "topic",
+      "category": "微博热搜",
+      "tags": ["微博热搜"]
+    },
+    "mapping": {
+      "id": "word",
+      "title": "word",
+      "summary": "note",
+      "sourceUrl": "https://s.weibo.com/weibo?q=%23{{url:word}}%23",
+      "metrics.heat": "num",
+      "metrics.rank": "realpos"
+    }
+  }
+}

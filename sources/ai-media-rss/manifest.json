@@ -1,0 +1,20 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "ai-media-rss",
+  "name": "海外 AI 媒体与新品榜",
+  "description": "聚合 The Verge AI、TechCrunch AI 与 Product Hunt 每日爆款新产品",
+  "author": "handraw",
+  "license": "MIT",
+  "driver": "rss",
+  "mode": "feed",
+  "enabled": true,
+  "cacheMinutes": 30,
+  "config": {
+    "limit": 50,
+    "feeds": [
+      { "name": "Product Hunt", "url": "https://www.producthunt.com/feed", "category": "新品榜", "tags": ["ProductHunt"] },
+      { "name": "The Verge AI", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "category": "海外媒体", "tags": ["TheVerge"] },
+      { "name": "TechCrunch AI", "url": "https://techcrunch.com/category/artificial-intelligence/feed/", "category": "海外媒体", "tags": ["TechCrunch"] }
+    ]
+  }
+}

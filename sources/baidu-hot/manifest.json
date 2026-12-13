@@ -1,0 +1,33 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "baidu-hot",
+  "name": "百度实时热搜",
+  "description": "全网大众实时焦点榜单，快速捕捉社会与民生热点事件",
+  "author": "handraw",
+  "license": "MIT",
+  "driver": "http-json",
+  "mode": "feed",
+  "enabled": true,
+  "cacheMinutes": 15,
+  "config": {
+    "url": "https://top.baidu.com/api/board?platform=wise&tab=realtime",
+    "method": "GET",
+    "direct": true,
+    "itemsPath": "data.cards.0.content.0.content",
+    "defaults": {
+      "platform": "web",
+      "contentType": "topic",
+      "category": "百度热搜",
+      "tags": ["百度热搜"]
+    },
+    "mapping": {
+      "id": "word",
+      "title": "word",
+      "summary": "desc",
+      "sourceUrl": "url",
+      "coverUrl": "img",
+      "metrics.heat": "hotScore",
+      "metrics.rank": "index"
+    }
+  }
+}

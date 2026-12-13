@@ -1,0 +1,34 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "devto-top",
+  "name": "DEV.to 本周热门文章",
+  "description": "过去 7 天海外高互动技术与 AI 实战文章，含封面、点赞与评论数",
+  "author": "handraw",
+  "license": "MIT",
+  "driver": "http-json",
+  "mode": "feed",
+  "enabled": true,
+  "cacheMinutes": 30,
+  "config": {
+    "url": "https://dev.to/api/articles?top=7&per_page=25",
+    "method": "GET",
+    "itemsPath": "",
+    "defaults": {
+      "platform": "web",
+      "contentType": "article",
+      "category": "海外技术",
+      "tags": ["DEV.to"]
+    },
+    "mapping": {
+      "id": "id",
+      "title": "title",
+      "summary": "description",
+      "sourceUrl": "url",
+      "coverUrl": "social_image",
+      "authorName": "user.name",
+      "publishedAt": "published_at",
+      "metrics.likes": "public_reactions_count",
+      "metrics.comments": "comments_count"
+    }
+  }
+}

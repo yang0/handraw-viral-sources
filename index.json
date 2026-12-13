@@ -6,8 +6,8 @@
     "en": "Handraw Official Viral Sources"
   },
   "description": {
-    "zh": "免 Key、零依赖开箱即用的跨平台热榜、一手 AI RSS、实时话题搜索与爆款公式示范包",
-    "en": "Keyless, zero-dependency hot lists, official AI RSS feeds, topic search, and viral formula packs."
+    "zh": "全部真实在线、免 Key、带原链接的中文热榜、一手 AI 官博、海外新品与实时话题检索信源",
+    "en": "Live, real, keyless Chinese & global hot lists, official AI RSS feeds, and real-time topic search."
   },
   "sources": [
     {
@@ -19,7 +19,7 @@
       "license": "MIT",
       "driver": "http-json",
       "mode": "feed",
-      "tags": ["视频", "中文热榜", "免Key"],
+      "tags": ["视频", "中文热榜"],
       "source": {
         "type": "manifest",
         "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/bilibili-popular/manifest.json"
@@ -29,12 +29,12 @@
       "id": "douyin-hot",
       "version": "1.0.0",
       "name": "抖音实时热榜",
-      "description": "实时拉取抖音热点词、热度值与封面，一键跳转对应热点",
+      "description": "实时拉取抖音热点词、热度值与封面，一键直达抖音搜索",
       "author": "handraw",
       "license": "MIT",
       "driver": "http-json",
       "mode": "feed",
-      "tags": ["抖音", "中文热榜", "免Key"],
+      "tags": ["抖音", "中文热榜"],
       "source": {
         "type": "manifest",
         "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/douyin-hot/manifest.json"
@@ -44,30 +44,45 @@
       "id": "zhihu-hot",
       "version": "1.0.0",
       "name": "知乎热榜",
-      "description": "实时拉取知乎高讨论问题、热度与回答数，适合挖掘情绪痛点与深度选题",
+      "description": "实时拉取知乎高讨论问题、热度与回答数，挖掘深度选题与情绪痛点",
       "author": "handraw",
       "license": "MIT",
       "driver": "http-json",
       "mode": "feed",
-      "tags": ["知乎", "选题", "免Key"],
+      "tags": ["知乎", "选题"],
       "source": {
         "type": "manifest",
         "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/zhihu-hot/manifest.json"
       }
     },
     {
-      "id": "hn-search",
+      "id": "weibo-hot",
       "version": "1.0.0",
-      "name": "Hacker News 话题深挖",
-      "description": "免 Key 按关键词检索海外科技与 AI 高赞讨论（实时搜索型扩展示范）",
+      "name": "微博热搜",
+      "description": "实时拉取微博热搜榜、实时热度与新/热标识，一键直达话题页",
       "author": "handraw",
       "license": "MIT",
       "driver": "http-json",
-      "mode": "search",
-      "tags": ["AI", "海外", "实时搜索"],
+      "mode": "feed",
+      "tags": ["微博", "热点"],
       "source": {
         "type": "manifest",
-        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/hn-search/manifest.json"
+        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/weibo-hot/manifest.json"
+      }
+    },
+    {
+      "id": "baidu-hot",
+      "version": "1.0.0",
+      "name": "百度实时热搜",
+      "description": "全网大众实时焦点榜单，快速捕捉社会与民生热点事件",
+      "author": "handraw",
+      "license": "MIT",
+      "driver": "http-json",
+      "mode": "feed",
+      "tags": ["热搜", "大众热点"],
+      "source": {
+        "type": "manifest",
+        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/baidu-hot/manifest.json"
       }
     },
     {
@@ -79,17 +94,77 @@
       "license": "MIT",
       "driver": "http-json",
       "mode": "feed",
-      "tags": ["AI工具", "技术", "免Key"],
+      "tags": ["AI工具", "技术"],
       "source": {
         "type": "manifest",
         "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/juejin-hot/manifest.json"
       }
     },
     {
+      "id": "cn-tech-rss",
+      "version": "1.0.0",
+      "name": "中文科技与商业 RSS",
+      "description": "聚合 36氪、少数派、IT之家、爱范儿与阮一峰博客，一手中文科技与效率选题",
+      "author": "handraw",
+      "license": "MIT",
+      "driver": "rss",
+      "mode": "feed",
+      "tags": ["中文RSS", "商业科技"],
+      "source": {
+        "type": "manifest",
+        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/cn-tech-rss/manifest.json"
+      }
+    },
+    {
+      "id": "hn-search",
+      "version": "1.0.0",
+      "name": "Hacker News 话题深挖",
+      "description": "免 Key 按关键词实时检索海外科技与 AI 高赞讨论（带分数与评论数）",
+      "author": "handraw",
+      "license": "MIT",
+      "driver": "http-json",
+      "mode": "search",
+      "tags": ["AI", "海外", "实时搜索"],
+      "source": {
+        "type": "manifest",
+        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/hn-search/manifest.json"
+      }
+    },
+    {
+      "id": "github-search",
+      "version": "1.0.0",
+      "name": "GitHub 热门开源检索",
+      "description": "按关键词与 Star 数实时检索爆款开源项目，快速发掘 AI 工具与技术选题",
+      "author": "handraw",
+      "license": "MIT",
+      "driver": "http-json",
+      "mode": "search",
+      "tags": ["GitHub", "开源", "实时搜索"],
+      "source": {
+        "type": "manifest",
+        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/github-search/manifest.json"
+      }
+    },
+    {
+      "id": "devto-top",
+      "version": "1.0.0",
+      "name": "DEV.to 本周热门文章",
+      "description": "过去 7 天海外高互动技术与 AI 实战文章，含封面、点赞与评论数",
+      "author": "handraw",
+      "license": "MIT",
+      "driver": "http-json",
+      "mode": "feed",
+      "tags": ["海外实战", "技术"],
+      "source": {
+        "type": "manifest",
+        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/devto-top/manifest.json"
+      }
+    },
+    {
       "id": "ai-official-rss",
       "version": "1.0.0",
       "name": "海外一手 AI 官博 RSS",
-      "description": "聚合 Hugging Face、GitHub AI 与 Simon Willison 官方订阅源",
+      "description": "直连 OpenAI、Google DeepMind、Hugging Face、GitHub AI 与 Simon Willison 官方源",
       "author": "handraw",
       "license": "MIT",
       "driver": "rss",
@@ -101,18 +176,18 @@
       }
     },
     {
-      "id": "viral-hooks-pack",
+      "id": "ai-media-rss",
       "version": "1.0.0",
-      "name": "爆款标题与结构公式示范包",
-      "description": "12 套高频跨平台爆款选题与标题结构模板（静态 Pack 扩展示范）",
+      "name": "海外 AI 媒体与新品榜",
+      "description": "聚合 The Verge AI、TechCrunch AI 与 Product Hunt 每日爆款新产品",
       "author": "handraw",
       "license": "MIT",
-      "driver": "pack",
-      "mode": "catalog",
-      "tags": ["标题公式", "静态包", "模板"],
+      "driver": "rss",
+      "mode": "feed",
+      "tags": ["新品榜", "海外媒体"],
       "source": {
         "type": "manifest",
-        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/viral-hooks-pack/manifest.json"
+        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/ai-media-rss/manifest.json"
       }
     }
   ]
