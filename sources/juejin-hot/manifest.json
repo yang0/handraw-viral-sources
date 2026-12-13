@@ -1,0 +1,36 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "juejin-hot",
+  "name": "掘金热门文章",
+  "description": "中文开发者与 AI 实战热门文章榜，含浏览、点赞与收藏数据",
+  "author": "handraw",
+  "license": "MIT",
+  "driver": "http-json",
+  "mode": "feed",
+  "enabled": true,
+  "cacheMinutes": 20,
+  "config": {
+    "url": "https://api.juejin.cn/content_api/v1/content/article_rank?category_id=1&type=hot",
+    "method": "GET",
+    "direct": true,
+    "itemsPath": "data",
+    "defaults": {
+      "platform": "web",
+      "contentType": "article",
+      "category": "技术文章",
+      "tags": ["掘金热门"]
+    },
+    "mapping": {
+      "id": "content.content_id",
+      "title": "content.title",
+      "summary": "content.brief",
+      "sourceUrl": "https://juejin.cn/post/{{content.content_id}}",
+      "authorName": "author.name",
+      "metrics.views": "content_counter.view",
+      "metrics.likes": "content_counter.like",
+      "metrics.collects": "content_counter.collect",
+      "metrics.comments": "content_counter.comment_count",
+      "metrics.heat": "content_counter.hot_rank"
+    }
+  }
+}

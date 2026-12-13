@@ -1,0 +1,35 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "zhihu-hot",
+  "name": "知乎热榜",
+  "description": "实时拉取知乎高讨论问题、热度与回答数，适合挖掘情绪痛点与深度选题",
+  "author": "handraw",
+  "license": "MIT",
+  "driver": "http-json",
+  "mode": "feed",
+  "enabled": true,
+  "cacheMinutes": 15,
+  "config": {
+    "url": "https://api.zhihu.com/topstory/hot-lists/total?limit=30",
+    "method": "GET",
+    "direct": true,
+    "itemsPath": "data",
+    "defaults": {
+      "platform": "web",
+      "contentType": "topic",
+      "category": "知乎热榜",
+      "tags": ["知乎热榜"]
+    },
+    "mapping": {
+      "id": "target.id",
+      "title": "target.title",
+      "summary": "target.excerpt",
+      "sourceUrl": "https://www.zhihu.com/question/{{target.id}}",
+      "coverUrl": "children.0.thumbnail",
+      "publishedAt": "target.created",
+      "metrics.heat": "detail_text",
+      "metrics.comments": "target.answer_count",
+      "metrics.collects": "target.follower_count"
+    }
+  }
+}

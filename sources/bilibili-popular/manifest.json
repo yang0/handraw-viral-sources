@@ -1,0 +1,42 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "bilibili-popular",
+  "name": "B站热门视频",
+  "description": "实时拉取 B 站热门视频，含高清封面、时长与播放/点赞/收藏/评论数据",
+  "author": "handraw",
+  "license": "MIT",
+  "driver": "http-json",
+  "mode": "feed",
+  "enabled": true,
+  "cacheMinutes": 15,
+  "config": {
+    "url": "https://api.bilibili.com/x/web-interface/popular?ps=30&pn=1",
+    "method": "GET",
+    "headers": {
+      "Referer": "https://www.bilibili.com/"
+    },
+    "direct": true,
+    "itemsPath": "data.list",
+    "defaults": {
+      "platform": "web",
+      "contentType": "video",
+      "tags": ["B站热门"]
+    },
+    "mapping": {
+      "id": "bvid",
+      "title": "title",
+      "summary": "desc",
+      "sourceUrl": "https://www.bilibili.com/video/{{bvid}}",
+      "coverUrl": "pic",
+      "authorName": "owner.name",
+      "category": "tname",
+      "publishedAt": "pubdate",
+      "metrics.views": "stat.view",
+      "metrics.likes": "stat.like",
+      "metrics.collects": "stat.favorite",
+      "metrics.comments": "stat.reply",
+      "metrics.shares": "stat.share",
+      "metrics.durationSec": "duration"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "ai-official-rss",
+  "name": "海外一手 AI 官博 RSS",
+  "description": "聚合 Hugging Face、GitHub AI 与 Simon Willison 官方博客，跟踪海外一手技术与工具动态",
+  "author": "handraw",
+  "license": "MIT",
+  "driver": "rss",
+  "mode": "feed",
+  "enabled": true,
+  "cacheMinutes": 30,
+  "config": {
+    "limit": 45,
+    "feeds": [
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog/feed.xml",
+        "category": "AI官方",
+        "tags": ["HuggingFace"]
+      },
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net/atom/everything/",
+        "category": "AI开发者",
+        "tags": ["独立观察"]
+      },
+      {
+        "name": "GitHub Blog · AI",
+        "url": "https://github.blog/ai-and-ml/feed/",
+        "category": "AI官方",
+        "tags": ["GitHub"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "douyin-hot",
+  "name": "抖音实时热榜",
+  "description": "实时拉取抖音热点词、热度值与封面，一键直达抖音搜索",
+  "author": "handraw",
+  "license": "MIT",
+  "driver": "http-json",
+  "mode": "feed",
+  "enabled": true,
+  "cacheMinutes": 15,
+  "config": {
+    "url": "https://www.douyin.com/aweme/v1/web/hot/search/list/?device_platform=webapp&aid=6383&channel=channel_pc_web",
+    "method": "GET",
+    "headers": {
+      "Referer": "https://www.douyin.com/"
+    },
+    "direct": true,
+    "itemsPath": "data.word_list",
+    "defaults": {
+      "platform": "douyin",
+      "contentType": "topic",
+      "category": "抖音热榜",
+      "tags": ["抖音热榜"]
+    },
+    "mapping": {
+      "id": "sentence_id",
+      "title": "word",
+      "sourceUrl": "https://www.douyin.com/search/{{url:word}}",
+      "coverUrl": "word_cover.url_list.0",
+      "publishedAt": "event_time",
+      "metrics.heat": "hot_value",
+      "metrics.rank": "position"
+    }
+  }
+}

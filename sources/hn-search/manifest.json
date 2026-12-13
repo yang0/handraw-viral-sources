@@ -1,0 +1,42 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "hn-search",
+  "name": "Hacker News 话题深挖",
+  "description": "免 Key 按关键词检索海外科技与 AI 高赞讨论（实时搜索型扩展示范）",
+  "author": "handraw",
+  "license": "MIT",
+  "driver": "http-json",
+  "mode": "search",
+  "enabled": true,
+  "cacheMinutes": 10,
+  "inputs": [
+    {
+      "key": "query",
+      "label": "关键词",
+      "type": "text",
+      "placeholder": "输入英文/技术词，如 AI Agent、Claude、Cursor、Local-first",
+      "default": "AI Agent",
+      "required": true
+    }
+  ],
+  "config": {
+    "url": "https://hn.algolia.com/api/v1/search?query={{input.query}}&tags=story&hitsPerPage=24",
+    "method": "GET",
+    "itemsPath": "hits",
+    "defaults": {
+      "platform": "web",
+      "contentType": "article",
+      "category": "Hacker News",
+      "tags": ["海外科技", "HN"]
+    },
+    "mapping": {
+      "id": "objectID",
+      "title": "title",
+      "sourceUrl": "url",
+      "authorName": "author",
+      "publishedAt": "created_at",
+      "metrics.likes": "points",
+      "metrics.comments": "num_comments"
+    }
+  }
+}
