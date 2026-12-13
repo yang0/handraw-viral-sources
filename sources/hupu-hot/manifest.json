@@ -1,0 +1,32 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "hupu-hot",
+  "name": "虎扑步行街热榜",
+  "description": "体育、数码与生活高热度话题讨论榜，含实时热度值（经 uapis 热榜聚合）",
+  "author": "handraw",
+  "license": "MIT",
+  "homepage": "https://github.com/yang0/handraw-viral-sources",
+  "driver": "http-json",
+  "mode": "feed",
+  "enabled": true,
+  "cacheMinutes": 20,
+  "config": {
+    "url": "https://uapis.cn/api/v1/misc/hotboard?type=hupu",
+    "method": "GET",
+    "direct": true,
+    "itemsPath": "list",
+    "defaults": {
+      "platform": "web",
+      "contentType": "topic",
+      "category": "社区热议",
+      "tags": ["虎扑"]
+    },
+    "mapping": {
+      "id": "title",
+      "title": "title",
+      "sourceUrl": "url",
+      "metrics.rank": "index",
+      "metrics.heat": "hot_value"
+    }
+  }
+}

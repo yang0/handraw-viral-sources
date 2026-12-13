@@ -1,0 +1,31 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "36kr-hot",
+  "name": "36氪热门快讯",
+  "description": "实时创投、商业与 AI 行业热门快讯榜（经 uapis 热榜聚合）",
+  "author": "handraw",
+  "license": "MIT",
+  "homepage": "https://github.com/yang0/handraw-viral-sources",
+  "driver": "http-json",
+  "mode": "feed",
+  "enabled": true,
+  "cacheMinutes": 20,
+  "config": {
+    "url": "https://uapis.cn/api/v1/misc/hotboard?type=36kr",
+    "method": "GET",
+    "direct": true,
+    "itemsPath": "list",
+    "defaults": {
+      "platform": "web",
+      "contentType": "article",
+      "category": "商业快讯",
+      "tags": ["36氪"]
+    },
+    "mapping": {
+      "id": "url",
+      "title": "title",
+      "sourceUrl": "url",
+      "metrics.rank": "index"
+    }
+  }
+}

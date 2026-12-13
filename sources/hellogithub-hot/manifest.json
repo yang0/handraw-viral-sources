@@ -1,0 +1,34 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "hellogithub-hot",
+  "name": "HelloGitHub 中文开源榜",
+  "description": "纯中文精选开源项目热榜，自带中文简介与星标热度，免翻译直看宝藏工具（经 uapis 热榜聚合）",
+  "author": "handraw",
+  "license": "MIT",
+  "homepage": "https://github.com/yang0/handraw-viral-sources",
+  "driver": "http-json",
+  "mode": "feed",
+  "enabled": true,
+  "cacheMinutes": 30,
+  "config": {
+    "url": "https://uapis.cn/api/v1/misc/hotboard?type=hellogithub",
+    "method": "GET",
+    "direct": true,
+    "itemsPath": "list",
+    "defaults": {
+      "platform": "web",
+      "contentType": "article",
+      "category": "中文开源",
+      "tags": ["HelloGitHub", "开源"]
+    },
+    "mapping": {
+      "id": "extra.full_name",
+      "title": "{{title}}（{{extra.full_name}}）",
+      "summary": "extra.summary",
+      "sourceUrl": "url",
+      "authorName": "extra.author",
+      "metrics.rank": "index",
+      "metrics.heat": "hot_value"
+    }
+  }
+}

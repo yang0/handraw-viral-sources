@@ -1,0 +1,32 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "v2ex-hot",
+  "name": "V2EX 热门讨论",
+  "description": "中文开发者与极客社区实时热议话题榜（经 uapis 热榜聚合）",
+  "author": "handraw",
+  "license": "MIT",
+  "homepage": "https://github.com/yang0/handraw-viral-sources",
+  "driver": "http-json",
+  "mode": "feed",
+  "enabled": true,
+  "cacheMinutes": 20,
+  "config": {
+    "url": "https://uapis.cn/api/v1/misc/hotboard?type=v2ex",
+    "method": "GET",
+    "direct": true,
+    "itemsPath": "list",
+    "defaults": {
+      "platform": "web",
+      "contentType": "topic",
+      "category": "开发者社区",
+      "tags": ["V2EX"]
+    },
+    "mapping": {
+      "id": "extra.id",
+      "title": "title",
+      "sourceUrl": "url",
+      "authorName": "extra.author",
+      "metrics.rank": "index"
+    }
+  }
+}

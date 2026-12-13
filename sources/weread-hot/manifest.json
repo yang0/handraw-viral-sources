@@ -1,0 +1,35 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "weread-hot",
+  "name": "微信读书飙升榜",
+  "description": "微信读书热门飙升好书榜，含书封、作者与在读人数，适合书单与知识干货选题（经 uapis 热榜聚合）",
+  "author": "handraw",
+  "license": "MIT",
+  "homepage": "https://github.com/yang0/handraw-viral-sources",
+  "driver": "http-json",
+  "mode": "feed",
+  "enabled": true,
+  "cacheMinutes": 30,
+  "config": {
+    "url": "https://uapis.cn/api/v1/misc/hotboard?type=weread",
+    "method": "GET",
+    "direct": true,
+    "itemsPath": "list",
+    "defaults": {
+      "platform": "web",
+      "contentType": "topic",
+      "category": "读书书单",
+      "tags": ["微信读书"]
+    },
+    "mapping": {
+      "id": "title",
+      "title": "title",
+      "summary": "{{hot_value}}",
+      "sourceUrl": "https://weread.qq.com/web/search/books?keyword={{url:title}}",
+      "coverUrl": "extra.cover",
+      "authorName": "extra.author",
+      "metrics.rank": "index",
+      "metrics.views": "extra.reading_count"
+    }
+  }
+}

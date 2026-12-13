@@ -6,8 +6,8 @@
     "en": "Handraw Official Viral Sources"
   },
   "description": {
-    "zh": "全部真实在线、免 Key、带原链接的中文热榜、GitHub 官方趋势榜、一手 AI 官博与海外新品榜",
-    "en": "Live, real, keyless Chinese & global hot lists, GitHub Trending, official AI RSS feeds, and topic search."
+    "zh": "全部真实在线、免 Key、带原链接的 21 个中文热榜、GitHub 官方趋势榜、一手 AI 官博与海外新品榜",
+    "en": "21 live, real, keyless Chinese & global hot lists, GitHub Trending, official AI RSS feeds, and topic search."
   },
   "sources": [
     {
@@ -86,6 +86,21 @@
       }
     },
     {
+      "id": "toutiao-hot",
+      "version": "1.0.0",
+      "name": "今日头条热榜",
+      "description": "全网大众实时焦点与社会民生热点榜，含实时热度值（经 uapis 热榜聚合）",
+      "author": "handraw",
+      "license": "MIT",
+      "driver": "http-json",
+      "mode": "feed",
+      "tags": ["热搜", "大众热点"],
+      "source": {
+        "type": "manifest",
+        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/toutiao-hot/manifest.json"
+      }
+    },
+    {
       "id": "juejin-hot",
       "version": "1.0.0",
       "name": "掘金热门文章",
@@ -101,10 +116,130 @@
       }
     },
     {
+      "id": "huxiu-hot",
+      "version": "1.0.0",
+      "name": "虎嗅热榜",
+      "description": "商业、科技与消费深度热文榜，含封面、作者、摘要与收藏评论数（经 uapis 热榜聚合）",
+      "author": "handraw",
+      "license": "MIT",
+      "driver": "http-json",
+      "mode": "feed",
+      "tags": ["商业深度", "中文热榜"],
+      "source": {
+        "type": "manifest",
+        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/huxiu-hot/manifest.json"
+      }
+    },
+    {
+      "id": "36kr-hot",
+      "version": "1.0.0",
+      "name": "36氪热门快讯",
+      "description": "实时创投、商业与 AI 行业热门快讯榜（经 uapis 热榜聚合）",
+      "author": "handraw",
+      "license": "MIT",
+      "driver": "http-json",
+      "mode": "feed",
+      "tags": ["商业快讯", "创投"],
+      "source": {
+        "type": "manifest",
+        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/36kr-hot/manifest.json"
+      }
+    },
+    {
+      "id": "thepaper-hot",
+      "version": "1.0.0",
+      "name": "澎湃新闻热榜",
+      "description": "时政、财经与社会深度热点新闻榜（经 uapis 热榜聚合）",
+      "author": "handraw",
+      "license": "MIT",
+      "driver": "http-json",
+      "mode": "feed",
+      "tags": ["新闻", "深度选题"],
+      "source": {
+        "type": "manifest",
+        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/thepaper-hot/manifest.json"
+      }
+    },
+    {
+      "id": "v2ex-hot",
+      "version": "1.0.0",
+      "name": "V2EX 热门讨论",
+      "description": "中文开发者与极客社区实时热议话题榜（经 uapis 热榜聚合）",
+      "author": "handraw",
+      "license": "MIT",
+      "driver": "http-json",
+      "mode": "feed",
+      "tags": ["开发者", "极客社区"],
+      "source": {
+        "type": "manifest",
+        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/v2ex-hot/manifest.json"
+      }
+    },
+    {
+      "id": "hellogithub-hot",
+      "version": "1.0.0",
+      "name": "HelloGitHub 中文开源榜",
+      "description": "纯中文精选开源项目热榜，自带中文简介与星标热度，免翻译直看宝藏工具（经 uapis 热榜聚合）",
+      "author": "handraw",
+      "license": "MIT",
+      "driver": "http-json",
+      "mode": "feed",
+      "tags": ["中文开源", "工具宝藏"],
+      "source": {
+        "type": "manifest",
+        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/hellogithub-hot/manifest.json"
+      }
+    },
+    {
+      "id": "weread-hot",
+      "version": "1.0.0",
+      "name": "微信读书飙升榜",
+      "description": "微信读书热门飙升好书榜，含书封、作者与在读人数，适合书单与知识干货选题（经 uapis 热榜聚合）",
+      "author": "handraw",
+      "license": "MIT",
+      "driver": "http-json",
+      "mode": "feed",
+      "tags": ["读书", "书单选题"],
+      "source": {
+        "type": "manifest",
+        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/weread-hot/manifest.json"
+      }
+    },
+    {
+      "id": "douban-movie-hot",
+      "version": "1.0.0",
+      "name": "豆瓣电影热榜",
+      "description": "热门口碑影视与院线新片榜，含电影海报、豆瓣评分与演职员简介（经 uapis 热榜聚合）",
+      "author": "handraw",
+      "license": "MIT",
+      "driver": "http-json",
+      "mode": "feed",
+      "tags": ["影视", "口碑榜"],
+      "source": {
+        "type": "manifest",
+        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/douban-movie-hot/manifest.json"
+      }
+    },
+    {
+      "id": "hupu-hot",
+      "version": "1.0.0",
+      "name": "虎扑步行街热榜",
+      "description": "体育、数码与生活高热度话题讨论榜，含实时热度值（经 uapis 热榜聚合）",
+      "author": "handraw",
+      "license": "MIT",
+      "driver": "http-json",
+      "mode": "feed",
+      "tags": ["社区热议", "数码体育"],
+      "source": {
+        "type": "manifest",
+        "url": "https://raw.githubusercontent.com/yang0/handraw-viral-sources/main/sources/hupu-hot/manifest.json"
+      }
+    },
+    {
       "id": "cn-tech-rss",
       "version": "1.0.0",
       "name": "中文科技与商业 RSS",
-      "description": "聚合 36氪、少数派、IT之家、爱范儿与阮一峰博客，一手中文科技与效率选题",
+      "description": "聚合量子位、少数派、IT之家、爱范儿与阮一峰博客，一手中文科技与效率选题",
       "author": "handraw",
       "license": "MIT",
       "driver": "rss",

@@ -1,0 +1,33 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "douban-movie-hot",
+  "name": "豆瓣电影热榜",
+  "description": "热门口碑影视与院线新片榜，含电影海报、豆瓣评分与演职员简介（经 uapis 热榜聚合）",
+  "author": "handraw",
+  "license": "MIT",
+  "homepage": "https://github.com/yang0/handraw-viral-sources",
+  "driver": "http-json",
+  "mode": "feed",
+  "enabled": true,
+  "cacheMinutes": 30,
+  "config": {
+    "url": "https://uapis.cn/api/v1/misc/hotboard?type=douban-movie",
+    "method": "GET",
+    "direct": true,
+    "itemsPath": "list",
+    "defaults": {
+      "platform": "web",
+      "contentType": "topic",
+      "category": "影视口碑",
+      "tags": ["豆瓣电影"]
+    },
+    "mapping": {
+      "id": "url",
+      "title": "{{title}}（豆瓣 {{hot_value}}）",
+      "summary": "extra.info",
+      "sourceUrl": "url",
+      "coverUrl": "extra.poster",
+      "metrics.rank": "index"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "toutiao-hot",
+  "name": "今日头条热榜",
+  "description": "全网大众实时焦点与社会民生热点榜，含实时热度值（经 uapis 热榜聚合）",
+  "author": "handraw",
+  "license": "MIT",
+  "homepage": "https://github.com/yang0/handraw-viral-sources",
+  "driver": "http-json",
+  "mode": "feed",
+  "enabled": true,
+  "cacheMinutes": 15,
+  "config": {
+    "url": "https://uapis.cn/api/v1/misc/hotboard?type=toutiao",
+    "method": "GET",
+    "direct": true,
+    "itemsPath": "list",
+    "defaults": {
+      "platform": "web",
+      "contentType": "topic",
+      "category": "今日头条",
+      "tags": ["今日头条"]
+    },
+    "mapping": {
+      "id": "url",
+      "title": "title",
+      "sourceUrl": "url",
+      "metrics.rank": "index",
+      "metrics.heat": "extra.info.0"
+    }
+  }
+}

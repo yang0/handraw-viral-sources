@@ -1,0 +1,36 @@
+{
+  "schema": "handraw.viral.source.v1",
+  "id": "huxiu-hot",
+  "name": "虎嗅热榜",
+  "description": "商业、科技与消费深度热文榜，含封面、作者、摘要与收藏评论数（经 uapis 热榜聚合）",
+  "author": "handraw",
+  "license": "MIT",
+  "homepage": "https://github.com/yang0/handraw-viral-sources",
+  "driver": "http-json",
+  "mode": "feed",
+  "enabled": true,
+  "cacheMinutes": 20,
+  "config": {
+    "url": "https://uapis.cn/api/v1/misc/hotboard?type=huxiu",
+    "method": "GET",
+    "direct": true,
+    "itemsPath": "list",
+    "defaults": {
+      "platform": "web",
+      "contentType": "article",
+      "category": "商业深度",
+      "tags": ["虎嗅热榜"]
+    },
+    "mapping": {
+      "id": "extra.id",
+      "title": "title",
+      "summary": "extra.summary",
+      "sourceUrl": "url",
+      "coverUrl": "extra.cover",
+      "authorName": "extra.author",
+      "metrics.rank": "index",
+      "metrics.collects": "extra.favorite_num",
+      "metrics.comments": "extra.comment_num"
+    }
+  }
+}
